@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  oci-instance-creator:
+    image: andi97/oci-instance-create-retry
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oci-instance-create-retry
+    
+    # Environment variables for non-sensitive SMTP configuration
+    env_file:
+      - .env
+    
+    # Docker secrets for sensitive credentials
+    secrets:
+      - smtp_password
+    
+    # Mount OCI configuration, private key, and payload (read-only)
+    volumes:
+      # Linux/macOS paths
+      - ${HOME}/.oci/config:/root/.oci/config:ro
+      - ${HOME}/.oci/key.pem:/root/.oci/key.pem:ro
+      - ./payload.json:/app/payload.json:ro
+      
+      # Windows paths (uncomment for Windows, comment above Linux/macOS paths)
+      # - ${USERPROFILE}/.oci/config:/root/.oci/config:ro
+      # - ${USERPROFILE}/.oci/key.pem:/root/.oci/key.pem:ro
+      # - ./payload.json:/app/payload.json:ro
+    
+    # Restart policy: no (container exits after completion)
+    restart: "no"
+    
+    # Remove container after it exits
+    # To keep container for log inspection, comment this out
+    # and manually remove with: docker-compose down
+    # For now, keeping it so you can check logs
+    # remove: true  # Not supported in compose v3, use --rm flag with docker run
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network mode (default bridge is fine)
+    network_mode: bridge
+    
+    # Health check (optional - not really needed for one-time script)
+    # healthcheck:
+    #   disable: true
+
+# Docker secrets configuration
+secrets:
+  smtp_password:
+    file: ./secrets/smtp_password.txt
+
+# No networks needed (using default bridge)
+# No volumes needed (using bind mounts)

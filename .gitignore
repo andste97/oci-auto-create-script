@@ -1,0 +1,12 @@
+# Secrets directory
+secrets/*.txt
+!secrets/*.example
+
+# Environment files
+*.env
+.env.*
+!.env.example
+
+# OCI config files with credentials
+oci-config
+!oci-config.example

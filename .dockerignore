@@ -1,0 +1,47 @@
+# Git files
+.git/
+.gitignore
+
+# Environment files with secrets
+.env
+*.env
+!.env.example
+
+# Secrets directory
+secrets/
+!secrets/*.example
+
+# OCI configuration files
+.oci/
+*.pem
+*.key
+
+# Instance payload (mounted as volume, not baked into image)
+payload.json
+
+# Docker files
+.dockerignore
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Documentation (not needed in container)
+README.md
+implementation_plan.md
+*.md
+!.env.example

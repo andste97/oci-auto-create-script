@@ -1,0 +1,43 @@
+{
+  "availabilityDomain": "iAEG:EU-FRANKFURT-1-AD-1",
+  "compartmentId": "ocid1.compartment.oc1..aaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "metadata": {
+    "ssh_authorized_keys": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... your-ssh-public-key-here"
+  },
+  "displayName": "my-instance-name",
+  "sourceDetails": {
+    "sourceType": "image",
+    "imageId": "ocid1.image.oc1.eu-frankfurt-1.aaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "shape": "VM.Standard.A1.Flex",
+  "shapeConfig": { "ocpus": 2, "memoryInGBs": 12 },
+  "createVnicDetails": {
+    "assignPublicIp": true,
+    "subnetId": "ocid1.subnet.oc1.eu-frankfurt-1.aaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "privateIp": "10.0.0.10",
+    "assignPrivateDnsRecord": true,
+    "displayName": "vnic-my-instance-name",
+    "assignIpv6Ip": false
+  },
+  "isPvEncryptionInTransitEnabled": true,
+  "instanceOptions": { "areLegacyImdsEndpointsDisabled": false },
+  "definedTags": {},
+  "freeformTags": {},
+  "availabilityConfig": { "recoveryAction": "RESTORE_INSTANCE" },
+  "agentConfig": {
+    "pluginsConfig": [
+      { "name": "Oracle Java Management Service", "desiredState": "DISABLED" },
+      { "name": "Management Agent", "desiredState": "DISABLED" },
+      {
+        "name": "Fleet Application Management Service",
+        "desiredState": "DISABLED"
+      },
+      { "name": "Custom Logs Monitoring", "desiredState": "ENABLED" },
+      { "name": "Compute Instance Run Command", "desiredState": "ENABLED" },
+      { "name": "Compute Instance Monitoring", "desiredState": "ENABLED" },
+      { "name": "Block Volume Management", "desiredState": "DISABLED" }
+    ],
+    "isMonitoringDisabled": false,
+    "isManagementDisabled": false
+  }
+}

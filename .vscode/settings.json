@@ -1,0 +1,15 @@
+{
+  "github.copilot.advanced": {
+    "excludedPaths": [
+      "**/secrets/**/*.txt",
+      "**/*password*",
+      "**/*.env",
+      "**/oci-config"
+    ]
+  },
+  "github.copilot.enable": {
+    "**/secrets/**": false,
+    "**/*.env": false,
+    "**/oci-config": false
+  }
+}
